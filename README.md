@@ -4,9 +4,9 @@ Site d'un service de livraison de nuit à Fréjus et Saint-Raphaël, dont le dé
 
 > **Version de démonstration.** La commande en ligne et le paiement ont été retirés, et les coordonnées sont fictives : rien ne peut être commandé ici.
 
-<a href="media/visite.mp4"><img src="media/apercu.gif" width="320" alt="Aperçu animé du site sur téléphone : Saint-Raphaël de nuit en 3D avec sa grande roue, puis la côte au coucher du soleil"></a>
+<img src="media/apercu.gif" width="320" alt="Aperçu animé du site sur téléphone : Saint-Raphaël de nuit en 3D avec sa grande roue, puis la côte au coucher du soleil">
 
-**[Voir la vidéo complète](media/visite.mp4)** (21 secondes, format vertical, avec musique, 2 Mo)
+**[Télécharger la vidéo complète](https://github.com/Lilduck6/vip-night-littoral-demo/raw/main/media/visite.mp4)** (21 secondes, format vertical, avec musique, 2 Mo)
 
 ## Ce que montre la vidéo
 
