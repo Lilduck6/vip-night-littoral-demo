@@ -1,0 +1,89 @@
+/* V.i.p Night Service — La Route de nuit (chargée après motion.css, accueil seulement).
+   Le canvas #route (WebGL, public/js/route/) est fixe derrière tout. Il est FRÈRE des sections, jamais leur ancêtre :
+   les photos en mix-blend-mode: lighten se fondent dans ce qui est peint derrière elles (le canvas), donc ni isolation
+   ni transform / opacity / filter sur un ancêtre. Sans WebGL2, en mouvement réduit ou en économie de données :
+   html.route-repli, et la page garde son apparence d'origine (fonds pleins). */
+
+:root {
+  --voile-fort: color-mix(in srgb, var(--nuit) 90%, transparent);
+  --voile-moyen: color-mix(in srgb, var(--nuit) 72%, transparent);
+  --voile-catalogue: color-mix(in srgb, var(--nuit) 60%, transparent);
+  --texte-doux-clair: #d6d1c4; /* texte secondaire sous un voile léger : 5,0:1 au pire cas (ciel #f0b060 à 60 %) */
+  --voile-leger: color-mix(in srgb, var(--nuit) 46%, transparent);
+  --voile-pied: color-mix(in srgb, var(--encre) 94%, transparent);
+}
+
+#route { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: none; pointer-events: none; }
+html.route-actif #route { display: block; }
+
+/* ---------- sections transparentes sur la scène, avec voiles de lisibilité (AA au pire cas) ---------- */
+html.route-actif .hero {
+  isolation: auto;
+  /* le voile elliptique garde les bouteilles lisibles : elles se fondent par « lighten » dans ce qui est derrière elles */
+  background:
+    radial-gradient(ellipse 26% 52% at 77% 52%, var(--voile-fort) 35%, transparent 100%),
+    linear-gradient(90deg, var(--voile-fort), var(--voile-moyen) 55%, transparent 100%);
+}
+html.route-actif .defile { background: var(--voile-moyen); }
+html.route-actif #catalogue { --texte-doux: var(--texte-doux-clair); background: linear-gradient(180deg, var(--voile-moyen), var(--voile-catalogue) 9rem); }
+/* cartes sans cadre : les bouteilles flottent sur la route, seul le halo doré du visuel reste */
+html.route-actif .produit { background: transparent; border-color: transparent; }
+html.route-actif .produit:hover { background: transparent; border-color: var(--trait-fort); }
+html.route-actif .produit__visuel { border-bottom-color: transparent; }
+html.route-actif .promesses { background: var(--voile-moyen); }
+html.route-actif .nuit { background: var(--voile-leger); }
+html.route-actif .zones { background: var(--voile-moyen); }
+html.route-actif .pied { background: var(--voile-pied); }
+
+/* ---------- l'aube : la route finit devant la porte ---------- */
+.aube { display: none; }
+html.route-actif .aube { display: grid; align-items: end; min-height: 92vh; padding-block: var(--section); }
+.aube__plaque {
+  max-width: 34rem; margin-inline: auto; padding: var(--s6) var(--s5); text-align: center;
+  background: var(--or-vif); color: var(--sur-or);
+  border: 1px solid var(--or-vif); border-radius: var(--rayon);
+}
+.aube__titre { margin: 0 0 var(--s3); font-family: var(--f-titre); font-weight: 400; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; }
+.aube__titre em { font-style: italic; }
+.aube__plaque p { margin: 0 0 var(--s5); }
+.aube__plaque .btn { background: var(--sur-or); border-color: var(--sur-or); color: var(--or-vif); }
+.aube__plaque .btn:hover { background: var(--nuit); border-color: var(--nuit); }
+
+/* ---------- escales : un écran sans voile par ville, le nom dans un encart lisible quel que soit le fond ---------- */
+.escale { display: none; }
+html.route-actif .escale { display: flex; align-items: flex-end; min-height: 112vh; min-height: 112svh; padding: var(--section) var(--gouttiere, 1.25rem) calc(var(--section) * 1.6); }
+.escale__plaque {
+  max-width: 30rem; margin-inline: auto 0; padding: var(--s4) var(--s5);
+  background: var(--voile-fort); border: 1px solid var(--trait-fort); border-radius: var(--rayon);
+}
+.escale__plaque h2 { margin: 0 0 var(--s2); font-family: var(--f-titre); font-style: italic; font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; color: var(--or-vif); }
+.escale__plaque p { margin: 0; color: var(--texte); }
+
+/* ---------- la moto du livreur suit la lecture sur la barre de progression ---------- */
+.entete__moto { position: absolute; left: calc(var(--prog, 0) * (100% - 28px)); bottom: -14px; width: 28px; height: 24px; color: var(--or-vif); pointer-events: none; }
+.entete__moto svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- légende : la ville où roule le livreur (Sainte-Maxime → Agay) ---------- */
+.legende-ville {
+  display: none; position: fixed; z-index: 15; left: var(--gouttiere, 1.25rem); bottom: max(var(--s4), env(safe-area-inset-bottom));
+  margin: 0; min-height: 44px; padding: 0 var(--s5); align-items: center;
+  font-family: var(--f-titre); font-style: italic; font-size: 1.15rem; letter-spacing: 0.01em; color: var(--or-vif);
+  background: var(--voile-fort); border: 1px solid var(--trait-fort); border-radius: var(--rayon-pastille);
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+}
+html.route-actif .legende-ville { display: flex; }
+html.route-actif .legende-ville.visible { opacity: 1; transform: none; }
+.legende-ville:empty { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .legende-ville { display: none !important; }
+  .entete__moto { display: none; }
+  #route { display: none !important; }
+}
+@media (max-width: 700px) {
+  /* sur téléphone, la pastille cacherait les boutons et les encarts d'escale, qui nomment déjà la ville :
+     elle reste lue par les lecteurs d'écran, mais n'occupe plus l'image */
+  html.route-actif .legende-ville { position: absolute; bottom: auto; top: 0; left: 0; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
+  html.route-actif .hero { --texte-doux: var(--texte-doux-clair); background: var(--voile-moyen); }
+}

@@ -1,0 +1,10 @@
+Altitudes : IGN (grille 30 m : couche ELEVATION.ELEVATIONGRIDCOVERAGE ; relief fin 5 m des villes : RGE ALTI, couche ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES), Licence Ouverte Etalab 2.0
+Bâtiments, routes, repères : © contributeurs OpenStreetMap, ODbL (https://www.openstreetmap.org/copyright)
+  Bâtiments, repères, digues, voies ferrées : https://overpass-api.de/api/interpreter
+  Itinéraire de la route : https://router.project-osrm.org (OSRM, données OSM)
+  Géocodage des points de passage : https://nominatim.openstreetmap.org
+Bâtiments (BD TOPO) : IGN, BD TOPO, Licence Ouverte Etalab 2.0
+  https://data.geopf.fr/wfs/ows (couche BDTOPO_V3:batiment, Géoplateforme IGN)
+Photographies aériennes : IGN, BD ORTHO, Licence Ouverte Etalab 2.0
+  https://data.geopf.fr/wms-r/wms (couche ORTHOIMAGERY.ORTHOPHOTOS, Géoplateforme IGN)
+Arbres : © contributeurs OpenStreetMap, ODbL (Overpass, natural=tree)

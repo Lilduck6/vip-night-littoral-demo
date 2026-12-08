@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Littoral — banc d'essai</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --encre: #0d0d12;
+    --creme: #f3efe6;
+    --champagne: #d9b36c;
+    --voile: rgb(13 13 18 / 0.82);
+    --liseré: rgb(217 179 108 / 0.4);
+    --police: system-ui, sans-serif;
+    --taille: 14px;
+    --espace: 12px;
+    --rayon: 6px;
+    --cible: 44px;
+  }
+  html, body { margin: 0; height: 100%; background: var(--encre); color: var(--creme); font: var(--taille)/1.4 var(--police); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panneau {
+    position: fixed; top: var(--espace); left: var(--espace); width: min(330px, calc(100% - 2 * var(--espace)));
+    padding: var(--espace); background: var(--voile); border: 1px solid var(--liseré); border-radius: var(--rayon);
+  }
+  .nu .panneau { display: none; }
+  h1 { margin: 0 0 var(--espace); font-size: 1rem; font-weight: 600; }
+  label { display: grid; grid-template-columns: 5em 1fr 3.2em; gap: var(--espace); align-items: center; min-height: var(--cible); }
+  input[type=range] { accent-color: var(--champagne); min-height: var(--cible); margin: 0; }
+  output { font-variant-numeric: tabular-nums; text-align: right; }
+  .mesures { margin: var(--espace) 0 0; font-variant-numeric: tabular-nums; }
+  button { min-height: var(--cible); padding: 0 var(--espace); background: transparent; color: var(--creme); border: 1px solid var(--liseré); border-radius: var(--rayon); font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<canvas id="route" aria-hidden="true"></canvas>
+<div class="panneau">
+  <h1>Littoral — banc d'essai</h1>
+  <form id="reglages">
+    <label>heure <input type="range" name="heure" min="0" max="1" step="0.01" value="0"><output>0</output></label>
+    <label>étape <input type="range" name="progres" min="0" max="6" step="0.01" value="0"><output>0</output></label>
+    <label>lumière <input type="range" name="lumiere" min="0" max="1" step="0.01" value="1"><output>1</output></label>
+    <label>vague <input type="range" name="vague" min="0" max="1" step="0.01" value="0"><output>0</output></label>
+    <label>px <input type="range" name="px" min="-1" max="1" step="0.01" value="0"><output>0</output></label>
+    <label>py <input type="range" name="py" min="-1" max="1" step="0.01" value="0"><output>0</output></label>
+  </form>
+  <p class="mesures" id="mesures" aria-live="off">qualité — · — i/s</p>
+  <button type="button" id="masquer">Masquer le panneau</button>
+</div>
+<script type="module">
+  import { creerScene } from '/js/route/scene.js';
+
+  const canvas = document.getElementById('route');
+  const form = document.getElementById('reglages');
+  const mesures = document.getElementById('mesures');
+  if (new URLSearchParams(location.search).has('nu')) document.documentElement.classList.add('nu');
+  document.getElementById('masquer').addEventListener('click', () => document.documentElement.classList.add('nu'));
+
+  let scene = null;
+  try {
+    scene = creerScene(canvas);
+  } catch (e) {
+    console.error(e);
+    mesures.textContent = `Repli : ${e.message}`;
+  }
+
+  const curseurs = [...form.querySelectorAll('input[type=range]')];
+  const lire = () => Object.fromEntries(curseurs.map((el) => [el.name, Number(el.value)]));
+  function appliquer() {
+    for (const el of curseurs) el.nextElementSibling.value = el.value;
+    scene?.definir(lire());
+  }
+  form.addEventListener('input', appliquer);
+  appliquer();
+
+  // images par seconde, comptées sur 1 s
+  let n = 0, debut = performance.now(), ips = 0;
+  function compter(t) {
+    n++;
+    if (t - debut >= 1000) {
+      ips = Math.round((n * 1000) / (t - debut));
+      n = 0; debut = t;
+      mesures.textContent = `qualité ${scene ? scene.qualite.toFixed(2) : '—'} · ${ips} i/s · ${canvas.width}×${canvas.height}`;
+    }
+    requestAnimationFrame(compter);
+  }
+  requestAnimationFrame(compter);
+
+  // accès pour les scripts de vérification
+  window.banc = {
+    scene,
+    pret: Boolean(scene),
+    get ips() { return ips; },
+    regler(valeurs) {
+      for (const [k, v] of Object.entries(valeurs)) if (form.elements[k]) form.elements[k].value = v;
+      appliquer();
+    },
+  };
+</script>
+</body>
+</html>

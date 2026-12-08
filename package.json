@@ -1,0 +1,7 @@
+{
+  "name": "vip-night-littoral-demo",
+  "private": true,
+  "type": "module",
+  "description": "Démonstration d'un site de livraison de nuit avec côte 3D (WebGL2), sans paiement",
+  "scripts": { "serveur": "node dev/serveur.mjs" }
+}

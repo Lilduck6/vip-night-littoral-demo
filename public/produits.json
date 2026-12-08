@@ -1,0 +1,1336 @@
+{
+  "boutique": {
+    "nom": "V.i.p Night Service",
+    "telephone": "+33600000000",
+    "telephone_affichage": "06 00 00 00 00",
+    "email": "contact@example.com",
+    "adresse": "83600 Fréjus",
+    "horaires": {
+      "ouverture": 18,
+      "fermeture": 6
+    },
+    "delai": "moins de 30 minutes",
+    "commande_minimum": 20,
+    "max_par_article": 12,
+    "pret_a_vendre": false
+  },
+  "zones": [
+    {
+      "ville": "Fréjus",
+      "frais": 0,
+      "minimum": 20
+    },
+    {
+      "ville": "Fréjus-Plage",
+      "frais": 0,
+      "minimum": 20
+    },
+    {
+      "ville": "Saint-Raphaël",
+      "frais": 0,
+      "minimum": 25
+    },
+    {
+      "ville": "Boulouris",
+      "frais": 0,
+      "minimum": 30
+    },
+    {
+      "ville": "Agay",
+      "frais": 0,
+      "minimum": 35
+    },
+    {
+      "ville": "Puget-sur-Argens",
+      "frais": 0,
+      "minimum": 25
+    },
+    {
+      "ville": "Saint-Aygulf",
+      "frais": 0,
+      "minimum": 25
+    },
+    {
+      "ville": "Roquebrune-sur-Argens",
+      "frais": 0,
+      "minimum": 30
+    },
+    {
+      "ville": "Sainte-Maxime",
+      "frais": 0,
+      "sur_demande": true,
+      "minimum": 80
+    },
+    {
+      "ville": "Le Muy",
+      "frais": 0,
+      "sur_demande": true,
+      "minimum": 40
+    },
+    {
+      "ville": "Trans-en-Provence",
+      "frais": 0,
+      "sur_demande": true,
+      "minimum": 40
+    },
+    {
+      "ville": "Draguignan",
+      "frais": 0,
+      "sur_demande": true,
+      "minimum": 50
+    }
+  ],
+  "categories": [
+    {
+      "id": "packs",
+      "nom": "Packs",
+      "sous": []
+    },
+    {
+      "id": "alcools",
+      "nom": "Alcools",
+      "sous": [
+        {
+          "id": "vodkas",
+          "nom": "Vodkas"
+        },
+        {
+          "id": "whiskys",
+          "nom": "Whiskys"
+        },
+        {
+          "id": "rhums",
+          "nom": "Rhums"
+        },
+        {
+          "id": "champagnes",
+          "nom": "Champagnes"
+        },
+        {
+          "id": "liqueurs",
+          "nom": "Liqueurs"
+        },
+        {
+          "id": "aperitifs",
+          "nom": "Apéritifs"
+        },
+        {
+          "id": "spiritueux",
+          "nom": "Spiritueux"
+        },
+        {
+          "id": "vins",
+          "nom": "Vins"
+        },
+        {
+          "id": "bieres",
+          "nom": "Bières"
+        }
+      ]
+    },
+    {
+      "id": "softs",
+      "nom": "Softs",
+      "sous": []
+    },
+    {
+      "id": "extras",
+      "nom": "Extras",
+      "sous": []
+    }
+  ],
+  "produits": [
+    {
+      "id": "pack-grey-goose-red-bull",
+      "nom": "Pack Grey Goose + Red Bull",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 80,
+      "populaire": true,
+      "image": "/assets/produits/pack-grey-goose-red-bull.webp"
+    },
+    {
+      "id": "pack-dom-perignon-2015",
+      "nom": "Pack Dom Pérignon 2015",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 400,
+      "populaire": true,
+      "image": "/assets/produits/pack-dom-perignon-2015.webp"
+    },
+    {
+      "id": "pack-jagermeister-crazy-tiger",
+      "nom": "Pack Jägermeister + Crazy Tiger",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 45,
+      "populaire": true,
+      "image": "/assets/produits/pack-jagermeister-crazy-tiger.webp"
+    },
+    {
+      "id": "pack-jack-daniel-s-coca-cola",
+      "nom": "Pack Jack Daniel's + Coca-Cola",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 45,
+      "populaire": true,
+      "image": "/assets/produits/pack-jack-daniel-s-coca-cola.webp"
+    },
+    {
+      "id": "pack-captain-morgan-coca-cola",
+      "nom": "Pack Captain Morgan + Coca-Cola",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 35,
+      "populaire": true,
+      "image": "/assets/produits/pack-captain-morgan-coca-cola.webp"
+    },
+    {
+      "id": "pack-poliakov-crazy-tiger-3-parfums",
+      "nom": "Pack Poliakov + Crazy Tiger (3 parfums)",
+      "format": "",
+      "categorie": "packs",
+      "forme": "pack",
+      "prix": 30,
+      "populaire": true,
+      "image": "/assets/produits/pack-poliakov-crazy-tiger-3-parfums.webp"
+    },
+    {
+      "id": "poliakov-70-cl",
+      "nom": "Poliakov",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 25,
+      "image": "/assets/produits/poliakov-70-cl.webp"
+    },
+    {
+      "id": "poliakov-fraise-et-lemon-70-cl",
+      "nom": "Poliakov Fraise et Lemon",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/poliakov-fraise-et-lemon-70-cl.webp"
+    },
+    {
+      "id": "poliakov-tropical-70-cl",
+      "nom": "Poliakov tropical",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/poliakov-tropical-70-cl.webp"
+    },
+    {
+      "id": "eristoff-70-cl",
+      "nom": "Eristoff",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/eristoff-70-cl.webp"
+    },
+    {
+      "id": "absolut-70-cl",
+      "nom": "Absolut",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 35,
+      "image": "/assets/produits/absolut-70-cl.webp"
+    },
+    {
+      "id": "absolut-aromatisees-70-cl-5-parfums",
+      "nom": "Absolut aromatisées",
+      "format": "70 cl · 5 parfums",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 40,
+      "image": "/assets/produits/absolut-aromatisees-70-cl-5-parfums.webp"
+    },
+    {
+      "id": "grey-goose-70-cl",
+      "nom": "Grey Goose",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 70,
+      "populaire": true,
+      "image": "/assets/produits/grey-goose-70-cl.webp"
+    },
+    {
+      "id": "ciroc-70-cl",
+      "nom": "Ciroc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 90,
+      "image": "/assets/produits/ciroc-70-cl.webp"
+    },
+    {
+      "id": "crystal-head-70-cl",
+      "nom": "Crystal Head",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 120,
+      "image": "/assets/produits/crystal-head-70-cl.webp"
+    },
+    {
+      "id": "grey-goose-magnum-1-5-l",
+      "nom": "Grey Goose Magnum",
+      "format": "1,5 L",
+      "categorie": "alcools",
+      "sous": "vodkas",
+      "forme": "bouteille",
+      "prix": 210,
+      "image": "/assets/produits/grey-goose-magnum-1-5-l.webp"
+    },
+    {
+      "id": "william-peel-scotch-70-cl",
+      "nom": "William Peel Scotch",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 25,
+      "image": "/assets/produits/william-peel-scotch-70-cl.webp"
+    },
+    {
+      "id": "ballantine-s-finest-70-cl",
+      "nom": "Ballantine's Finest",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 35,
+      "image": "/assets/produits/ballantine-s-finest-70-cl.webp"
+    },
+    {
+      "id": "jb-rare-70-cl",
+      "nom": "J&B Rare",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 35,
+      "image": "/assets/produits/jb-rare-70-cl.webp"
+    },
+    {
+      "id": "jack-daniel-s-70-cl",
+      "nom": "Jack Daniel's",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 40,
+      "populaire": true,
+      "image": "/assets/produits/jack-daniel-s-70-cl.webp"
+    },
+    {
+      "id": "jack-daniel-s-honey-70-cl",
+      "nom": "Jack Daniel's Honey",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 45,
+      "image": "/assets/produits/jack-daniel-s-honey-70-cl.webp"
+    },
+    {
+      "id": "jack-daniel-s-blackberry-mure-70-cl",
+      "nom": "Jack Daniel's Blackberry mûre",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 45,
+      "image": "/assets/produits/jack-daniel-s-blackberry-mure-70-cl.webp"
+    },
+    {
+      "id": "jack-daniel-s-fire-70-cl",
+      "nom": "Jack Daniel's Fire",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 45,
+      "image": "/assets/produits/jack-daniel-s-fire-70-cl.webp"
+    },
+    {
+      "id": "jack-daniel-s-apple-pomme-70-cl",
+      "nom": "Jack Daniel's Apple pomme",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 45,
+      "image": "/assets/produits/jack-daniel-s-apple-pomme-70-cl.webp"
+    },
+    {
+      "id": "magnum-jack-daniel-s-1-5-l",
+      "nom": "Magnum Jack Daniel's",
+      "format": "1,5 L",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 90,
+      "image": "/assets/produits/magnum-jack-daniel-s-1-5-l.webp"
+    },
+    {
+      "id": "chivas-regal-12-ans-70-cl",
+      "nom": "Chivas Regal 12 ans",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "whiskys",
+      "forme": "flasque",
+      "prix": 55,
+      "image": "/assets/produits/chivas-regal-12-ans-70-cl.webp"
+    },
+    {
+      "id": "trois-rivieres-rhum-blanc-70-cl",
+      "nom": "Trois Rivières Rhum Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "rhums",
+      "forme": "bouteille",
+      "prix": 25,
+      "image": "/assets/produits/trois-rivieres-rhum-blanc-70-cl.webp"
+    },
+    {
+      "id": "captain-morgan-rhum-ambre-70-cl",
+      "nom": "Captain Morgan Rhum Ambré",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "rhums",
+      "forme": "bouteille",
+      "prix": 30,
+      "populaire": true,
+      "image": "/assets/produits/captain-morgan-rhum-ambre-70-cl.webp"
+    },
+    {
+      "id": "bacardi-carta-blanca-rhum-blanc-70-cl",
+      "nom": "Bacardi Carta Blanca Rhum Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "rhums",
+      "forme": "bouteille",
+      "prix": 35,
+      "image": "/assets/produits/bacardi-carta-blanca-rhum-blanc-70-cl.webp"
+    },
+    {
+      "id": "bacardi-carta-oro-rhum-ambre-70-cl",
+      "nom": "Bacardi Carta Oro Rhum Ambré",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "rhums",
+      "forme": "bouteille",
+      "prix": 40,
+      "image": "/assets/produits/bacardi-carta-oro-rhum-ambre-70-cl.webp"
+    },
+    {
+      "id": "diplomatico-reserva-exclusiva-rhum-70-cl",
+      "nom": "Diplomatico Reserva Exclusiva Rhum",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "rhums",
+      "forme": "bouteille",
+      "prix": 60,
+      "image": "/assets/produits/diplomatico-reserva-exclusiva-rhum-70-cl.webp"
+    },
+    {
+      "id": "prosecco-70-cl",
+      "nom": "Prosecco",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 18,
+      "image": "/assets/produits/prosecco-70-cl.webp"
+    },
+    {
+      "id": "nicolas-feuillatte-70-cl",
+      "nom": "Nicolas Feuillatte",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 60,
+      "image": "/assets/produits/nicolas-feuillatte-70-cl.webp"
+    },
+    {
+      "id": "g-h-mumm-brut-70-cl",
+      "nom": "G.H. Mumm Brut",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 70,
+      "image": "/assets/produits/g-h-mumm-brut-70-cl.webp"
+    },
+    {
+      "id": "veuve-clicquot-brut-70-cl",
+      "nom": "Veuve Clicquot Brut",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 100,
+      "image": "/assets/produits/veuve-clicquot-brut-70-cl.webp"
+    },
+    {
+      "id": "ruinart-blanc-de-blanc-70-cl",
+      "nom": "Ruinart Blanc de Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 160,
+      "image": "/assets/produits/ruinart-blanc-de-blanc-70-cl.webp"
+    },
+    {
+      "id": "dom-perignon-70-cl",
+      "nom": "Dom Pérignon",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "champagnes",
+      "forme": "champagne",
+      "prix": 400,
+      "populaire": true,
+      "image": "/assets/produits/dom-perignon-70-cl.webp"
+    },
+    {
+      "id": "get-27-70-cl",
+      "nom": "Get 27",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "flasque",
+      "prix": 25,
+      "image": "/assets/produits/get-27-70-cl.webp"
+    },
+    {
+      "id": "get-31-70-cl",
+      "nom": "Get 31",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "flasque",
+      "prix": 30,
+      "image": "/assets/produits/get-31-70-cl.webp"
+    },
+    {
+      "id": "get-fraise-70-cl",
+      "nom": "Get Fraise",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "bouteille",
+      "prix": 35,
+      "image": "/assets/produits/get-fraise-70-cl.webp"
+    },
+    {
+      "id": "get-citron-70-cl",
+      "nom": "Get Citron",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "bouteille",
+      "prix": 35,
+      "image": "/assets/produits/get-citron-70-cl.webp"
+    },
+    {
+      "id": "malibu-70-cl",
+      "nom": "Malibu",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "bouteille",
+      "prix": 25,
+      "image": "/assets/produits/malibu-70-cl.webp"
+    },
+    {
+      "id": "passoa-70-cl",
+      "nom": "Passoa",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/passoa-70-cl.webp"
+    },
+    {
+      "id": "limoncello-70-cl",
+      "nom": "Limoncello",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/limoncello-70-cl.webp"
+    },
+    {
+      "id": "jagermeister-70-cl",
+      "nom": "Jägermeister",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "liqueurs",
+      "forme": "flasque",
+      "prix": 40,
+      "image": "/assets/produits/jagermeister-70-cl.webp"
+    },
+    {
+      "id": "martini-blanc-1-l",
+      "nom": "Martini Blanc",
+      "format": "1 L",
+      "categorie": "alcools",
+      "sous": "aperitifs",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/martini-blanc-1-l.webp"
+    },
+    {
+      "id": "pastis-70-cl",
+      "nom": "Pastis",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "aperitifs",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/pastis-70-cl.webp"
+    },
+    {
+      "id": "ricard-70-cl",
+      "nom": "Ricard",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "aperitifs",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/ricard-70-cl.webp"
+    },
+    {
+      "id": "san-jose-tequila-70-cl",
+      "nom": "San José Téquila",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "spiritueux",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/san-jose-tequila-70-cl.webp"
+    },
+    {
+      "id": "gibson-s-gin-70-cl",
+      "nom": "Gibson's Gin",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "spiritueux",
+      "forme": "bouteille",
+      "prix": 30,
+      "image": "/assets/produits/gibson-s-gin-70-cl.webp"
+    },
+    {
+      "id": "bombay-sapphire-gin-70-cl",
+      "nom": "Bombay Sapphire Gin",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "spiritueux",
+      "forme": "bouteille",
+      "prix": 50,
+      "image": "/assets/produits/bombay-sapphire-gin-70-cl.webp"
+    },
+    {
+      "id": "hendrick-s-gin-70-cl",
+      "nom": "Hendrick's Gin",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "spiritueux",
+      "forme": "bouteille",
+      "prix": 80,
+      "image": "/assets/produits/hendrick-s-gin-70-cl.webp"
+    },
+    {
+      "id": "ksol-vin-du-var-rose-70-cl",
+      "nom": "Ksol Vin du Var Rosé",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 14,
+      "image": "/assets/produits/ksol-vin-du-var-rose-70-cl.webp"
+    },
+    {
+      "id": "la-fleur-de-mondesir-rose-70-cl",
+      "nom": "La fleur de Mondésir Rosé",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 14,
+      "image": "/assets/produits/la-fleur-de-mondesir-rose-70-cl.webp"
+    },
+    {
+      "id": "les-restanques-d-azur-rose-70-cl",
+      "nom": "Les restanques d'Azur Rosé",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 14,
+      "image": "/assets/produits/les-restanques-d-azur-rose-70-cl.webp"
+    },
+    {
+      "id": "berne-rose",
+      "nom": "Berne Rosé",
+      "format": "",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 25,
+      "image": "/assets/produits/berne-rose.webp"
+    },
+    {
+      "id": "m-de-minuty-rose-70-cl",
+      "nom": "M de Minuty Rosé",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 35,
+      "image": "/assets/produits/m-de-minuty-rose-70-cl.webp"
+    },
+    {
+      "id": "ksol-vin-du-var-blanc-70-cl",
+      "nom": "Ksol Vin Du Var Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 14,
+      "image": "/assets/produits/ksol-vin-du-var-blanc-70-cl.webp"
+    },
+    {
+      "id": "berne-blanc-70-cl",
+      "nom": "Berne Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 25,
+      "image": "/assets/produits/berne-blanc-70-cl.webp"
+    },
+    {
+      "id": "m-de-minuty-blanc-70-cl",
+      "nom": "M de Minuty Blanc",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 35,
+      "image": "/assets/produits/m-de-minuty-blanc-70-cl.webp"
+    },
+    {
+      "id": "m-chapoutier-cotes-du-rhone-rouge-70-cl",
+      "nom": "M. Chapoutier Côtes du Rhône Rouge",
+      "format": "70 cl",
+      "categorie": "alcools",
+      "sous": "vins",
+      "forme": "vin",
+      "prix": 18,
+      "image": "/assets/produits/m-chapoutier-cotes-du-rhone-rouge-70-cl.webp"
+    },
+    {
+      "id": "heineken-25-cl",
+      "nom": "Heineken",
+      "format": "25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "bouteille",
+      "prix": 2,
+      "image": "/assets/produits/heineken-25-cl.webp"
+    },
+    {
+      "id": "heineken-pack-6-25-cl",
+      "nom": "Heineken",
+      "format": "pack 6 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 10,
+      "image": "/assets/produits/heineken-pack-6-25-cl.webp"
+    },
+    {
+      "id": "heineken-pack-12-25-cl",
+      "nom": "Heineken",
+      "format": "pack 12 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 20,
+      "image": "/assets/produits/heineken-pack-12-25-cl.webp"
+    },
+    {
+      "id": "heineken-pack-24-25-cl",
+      "nom": "Heineken",
+      "format": "pack 24 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 30,
+      "image": "/assets/produits/heineken-pack-24-25-cl.webp"
+    },
+    {
+      "id": "1664-25-cl",
+      "nom": "1664",
+      "format": "25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "bouteille",
+      "prix": 2,
+      "image": "/assets/produits/1664-25-cl.webp"
+    },
+    {
+      "id": "1664-pack-6-25-cl",
+      "nom": "1664",
+      "format": "pack 6 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 10,
+      "image": "/assets/produits/1664-pack-6-25-cl.webp"
+    },
+    {
+      "id": "1664-pack-12-25-cl",
+      "nom": "1664",
+      "format": "pack 12 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 20,
+      "image": "/assets/produits/1664-pack-12-25-cl.webp"
+    },
+    {
+      "id": "1664-pack-24-25-cl",
+      "nom": "1664",
+      "format": "pack 24 × 25 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 30,
+      "image": "/assets/produits/1664-pack-24-25-cl.webp"
+    },
+    {
+      "id": "desperados-33-cl",
+      "nom": "Desperados",
+      "format": "33 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "bouteille",
+      "prix": 3.5,
+      "image": "/assets/produits/desperados-33-cl.webp"
+    },
+    {
+      "id": "desperados-pack-6-33-cl",
+      "nom": "Desperados",
+      "format": "pack 6 × 33 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 20,
+      "image": "/assets/produits/desperados-pack-6-33-cl.webp"
+    },
+    {
+      "id": "desperados-pack-12-33-cl",
+      "nom": "Desperados",
+      "format": "pack 12 × 33 cl",
+      "categorie": "alcools",
+      "sous": "bieres",
+      "forme": "pack",
+      "prix": 35,
+      "image": "/assets/produits/desperados-pack-12-33-cl.webp"
+    },
+    {
+      "id": "crazy-tiger-original-1-l",
+      "nom": "Crazy Tiger Original",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/crazy-tiger-original-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-cerise-1-l",
+      "nom": "Crazy Tiger Cerise",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-cerise-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-pomme-1-l",
+      "nom": "Crazy Tiger Pomme",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-pomme-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-peche-1-l",
+      "nom": "Crazy Tiger Pêche",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-peche-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-mango-1-l",
+      "nom": "Crazy Tiger Mango",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-mango-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-pasteque-1-l",
+      "nom": "Crazy Tiger Pastèque",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-pasteque-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-berry-addict-1-l",
+      "nom": "Crazy Tiger Berry Addict",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-berry-addict-1-l.webp"
+    },
+    {
+      "id": "crazy-tiger-myrtille-1-l",
+      "nom": "Crazy Tiger Myrtille",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 7,
+      "image": "/assets/produits/crazy-tiger-myrtille-1-l.webp"
+    },
+    {
+      "id": "red-bull-energy-drink-25-cl",
+      "nom": "Red Bull Energy Drink",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 3.5,
+      "populaire": true,
+      "image": "/assets/produits/red-bull-energy-drink-25-cl.webp"
+    },
+    {
+      "id": "red-bull-sans-sucre-25-cl",
+      "nom": "Red Bull sans sucre",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 3.5,
+      "image": "/assets/produits/red-bull-sans-sucre-25-cl.webp"
+    },
+    {
+      "id": "red-bull-peche-blanche-25-cl",
+      "nom": "Red Bull Pêche Blanche",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-peche-blanche-25-cl.webp"
+    },
+    {
+      "id": "red-bull-pasteque-25-cl",
+      "nom": "Red Bull Pastèque",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-pasteque-25-cl.webp"
+    },
+    {
+      "id": "red-bull-myrtille-25-cl",
+      "nom": "Red Bull Myrtille",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-myrtille-25-cl.webp"
+    },
+    {
+      "id": "red-bull-coco-25-cl",
+      "nom": "Red Bull Coco",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-coco-25-cl.webp"
+    },
+    {
+      "id": "red-bull-pistache-25-cl",
+      "nom": "Red Bull Pistache",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-pistache-25-cl.webp"
+    },
+    {
+      "id": "red-bull-mure-givree-25-cl",
+      "nom": "Red Bull Mûre givrée",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-mure-givree-25-cl.webp"
+    },
+    {
+      "id": "red-bull-juneberry-25-cl",
+      "nom": "Red Bull Juneberry",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-juneberry-25-cl.webp"
+    },
+    {
+      "id": "red-bull-fruit-du-dragon-25-cl",
+      "nom": "Red Bull Fruit du dragon",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-fruit-du-dragon-25-cl.webp"
+    },
+    {
+      "id": "red-bull-abricot-fraise-25-cl",
+      "nom": "Red Bull Abricot Fraise",
+      "format": "25 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 4,
+      "image": "/assets/produits/red-bull-abricot-fraise-25-cl.webp"
+    },
+    {
+      "id": "coca-cola-33-cl",
+      "nom": "Coca-Cola",
+      "format": "33 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 2,
+      "image": "/assets/produits/coca-cola-33-cl.webp"
+    },
+    {
+      "id": "coca-cola-1-25-l",
+      "nom": "Coca-Cola",
+      "format": "1,25 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/coca-cola-1-25-l.webp"
+    },
+    {
+      "id": "coca-cola-zero-33-cl",
+      "nom": "Coca-Cola Zéro",
+      "format": "33 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 2,
+      "image": "/assets/produits/coca-cola-zero-33-cl.webp"
+    },
+    {
+      "id": "coca-cola-zero-1-25-l",
+      "nom": "Coca-Cola Zéro",
+      "format": "1,25 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/coca-cola-zero-1-25-l.webp"
+    },
+    {
+      "id": "jus-d-ananas-1-l",
+      "nom": "Jus d'ananas",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "brique",
+      "prix": 5,
+      "image": "/assets/produits/jus-d-ananas-1-l.webp"
+    },
+    {
+      "id": "jus-d-orange-1-l",
+      "nom": "Jus d'orange",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "brique",
+      "prix": 5,
+      "image": "/assets/produits/jus-d-orange-1-l.webp"
+    },
+    {
+      "id": "jus-de-pomme-1-l",
+      "nom": "Jus de pomme",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "brique",
+      "prix": 5,
+      "image": "/assets/produits/jus-de-pomme-1-l.webp"
+    },
+    {
+      "id": "jus-multifruit-1-l",
+      "nom": "Jus Multifruit",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "brique",
+      "prix": 5,
+      "image": "/assets/produits/jus-multifruit-1-l.webp"
+    },
+    {
+      "id": "schweppes-tonic-1-5-l",
+      "nom": "Schweppes Tonic",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/schweppes-tonic-1-5-l.webp"
+    },
+    {
+      "id": "ginger-beer-1-l",
+      "nom": "Ginger Beer",
+      "format": "1 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/ginger-beer-1-l.webp"
+    },
+    {
+      "id": "schweppes-agrumes-1-5-l",
+      "nom": "Schweppes Agrumes",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/schweppes-agrumes-1-5-l.webp"
+    },
+    {
+      "id": "sprite-1-5-l",
+      "nom": "Sprite",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/sprite-1-5-l.webp"
+    },
+    {
+      "id": "schweppes-lemon-1-5-l",
+      "nom": "Schweppes Lemon",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/schweppes-lemon-1-5-l.webp"
+    },
+    {
+      "id": "limonade-steff-1-5-l",
+      "nom": "Limonade Steff",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/limonade-steff-1-5-l.webp"
+    },
+    {
+      "id": "canette-orangina-33-cl",
+      "nom": "Canette Orangina",
+      "format": "33 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 2,
+      "image": "/assets/produits/canette-orangina-33-cl.webp"
+    },
+    {
+      "id": "orangina-1-5-l",
+      "nom": "Orangina",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/orangina-1-5-l.webp"
+    },
+    {
+      "id": "canette-lipton-ice-tea-peche-33-cl",
+      "nom": "Canette Lipton Ice Tea Pêche",
+      "format": "33 cl",
+      "categorie": "softs",
+      "forme": "canette",
+      "prix": 2,
+      "image": "/assets/produits/canette-lipton-ice-tea-peche-33-cl.webp"
+    },
+    {
+      "id": "lipton-ice-tea-peche-1-5-l",
+      "nom": "Lipton Ice Tea Pêche",
+      "format": "1,5 L",
+      "categorie": "softs",
+      "forme": "pet",
+      "prix": 5,
+      "image": "/assets/produits/lipton-ice-tea-peche-1-5-l.webp"
+    },
+    {
+      "id": "lay-s-nature-chips-140-g",
+      "nom": "Lay's Nature",
+      "format": "chips 140 g",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/lay-s-nature-chips-140-g.webp"
+    },
+    {
+      "id": "lay-s-poulet-roti-chips-140-g",
+      "nom": "Lay's Poulet Rôti",
+      "format": "chips 140 g",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/lay-s-poulet-roti-chips-140-g.webp"
+    },
+    {
+      "id": "lay-s-barbecue-chips-140-g",
+      "nom": "Lay's Barbecue",
+      "format": "chips 140 g",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/lay-s-barbecue-chips-140-g.webp"
+    },
+    {
+      "id": "lay-s-bolognaise-chips-130-g",
+      "nom": "Lay's Bolognaise",
+      "format": "chips 130 g",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/lay-s-bolognaise-chips-130-g.webp"
+    },
+    {
+      "id": "haribo-schtroumpfs",
+      "nom": "Haribo Schtroumpfs",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-schtroumpfs.webp"
+    },
+    {
+      "id": "haribo-tagada",
+      "nom": "Haribo Tagada",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-tagada.webp"
+    },
+    {
+      "id": "haribo-rainbow-pik",
+      "nom": "Haribo Rainbow Pik",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-rainbow-pik.webp"
+    },
+    {
+      "id": "haribo-miami-pik",
+      "nom": "Haribo Miami Pik",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-miami-pik.webp"
+    },
+    {
+      "id": "haribo-banan-s",
+      "nom": "Haribo Banan's",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-banan-s.webp"
+    },
+    {
+      "id": "haribo-dragibus",
+      "nom": "Haribo Dragibus",
+      "format": "",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 4,
+      "image": "/assets/produits/haribo-dragibus.webp"
+    },
+    {
+      "id": "feuilles-ocb-slim",
+      "nom": "Feuilles OCB Slim",
+      "format": "",
+      "categorie": "extras",
+      "forme": "boite",
+      "prix": 4,
+      "image": "/assets/produits/feuilles-ocb-slim.webp"
+    },
+    {
+      "id": "briquets-jetables",
+      "nom": "Briquets jetables",
+      "format": "",
+      "categorie": "extras",
+      "forme": "boite",
+      "prix": 4,
+      "image": "/assets/produits/briquets-jetables.webp"
+    },
+    {
+      "id": "sac-de-glacons-sac-1-kg",
+      "nom": "Sac de glaçons",
+      "format": "sac 1 kg",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 3.5,
+      "image": "/assets/produits/sac-de-glacons-sac-1-kg.webp"
+    },
+    {
+      "id": "sac-de-glacons-sac-2-kg",
+      "nom": "Sac de glaçons",
+      "format": "sac 2 kg",
+      "categorie": "extras",
+      "forme": "sachet",
+      "prix": 7,
+      "image": "/assets/produits/sac-de-glacons-sac-2-kg.webp"
+    },
+    {
+      "id": "preservatifs-boite",
+      "nom": "Préservatifs",
+      "format": "boîte",
+      "categorie": "extras",
+      "forme": "boite",
+      "prix": 0
+    }
+  ]
+}

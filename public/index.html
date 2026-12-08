@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V.i.p Night Service — Livraison de nuit à Fréjus et Saint-Raphaël</title>
+<meta name="description" content="Alcools, softs et snacks livrés chez vous de 18h à 6h, 7j/7, en moins de 30 minutes à Fréjus, Saint-Raphaël et alentours. Démonstration de site, commande par téléphone.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/styles.css?v=18">
+<link rel="stylesheet" href="/css/motion.css?v=5">
+<link rel="stylesheet" href="/css/route.css?v=10">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('pret')},8000)</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"V.i.p Night Service","description":"Livraison de nuit d'alcools, de softs et de snacks","telephone":"+33600000000","email":"contact@example.com","address":{"@type":"PostalAddress","postalCode":"83600","addressLocality":"Fréjus","addressCountry":"FR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"06:00"},"areaServed":["Fréjus","Saint-Raphaël","Puget-sur-Argens","Saint-Aygulf","Roquebrune-sur-Argens","Boulouris","Agay"]}
+</script>
+</head>
+<body>
+<canvas id="route" aria-hidden="true"></canvas>
+<p id="legende-ville" class="legende-ville" role="status" aria-live="polite"></p>
+<a class="lien-evitement" href="#catalogue">Aller à la carte</a>
+
+<!-- silhouettes des produits : définies une fois, réutilisées par <use> -->
+<svg class="visuel-cache" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <style>
+      .sp .f { fill: var(--nuit); }
+      .sp .l { fill: none; }
+      .sp { stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+    <symbol id="p-bouteille" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M34 6h12v6h-2v18c0 6 12 10 12 24v56a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V54c0-14 12-18 12-24V12h-2z"/>
+      <path class="l" d="M24 70h32M24 96h32M34 12h12"/><circle class="l" cx="40" cy="83" r="5"/></g></symbol>
+    <symbol id="p-flasque" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M33 6h14v10h-1v10l8 8c2 2 3 4 3 7v69a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4V41c0-3 1-5 3-7l8-8V16h-1z"/>
+      <path class="l" d="M23 62h34M23 94h34M33 16h14"/><path class="l" d="M32 78h16"/></g></symbol>
+    <symbol id="p-champagne" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M35 4h10v10h-1v26c0 8 14 18 14 40v30a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V80c0-22 14-32 14-40V14h-1z"/>
+      <path class="l" d="M35 10h10M36 22h8M36.5 30h7"/><ellipse class="l" cx="40" cy="92" rx="12" ry="9"/></g></symbol>
+    <symbol id="p-vin" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M35 4h10v8h-1v22c0 6 9 10 9 22v54a4 4 0 0 1-4 4H31a4 4 0 0 1-4-4V56c0-12 9-16 9-22V12h-1z"/>
+      <path class="l" d="M35 12h10M27 74h26v24H27z"/></g></symbol>
+    <symbol id="p-pack" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M12 66h56v44H12z"/><path class="l" d="M12 80h56M26 66V50h8v16M38 66V44h8v22M50 66V50h8v16"/>
+      <path class="l" d="M25 47h10M37 41h10M49 47h10"/></g></symbol>
+    <symbol id="p-canette" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M26 14h28l2 6v84l-2 6H26l-2-6V20z"/><path class="l" d="M24 24h32M24 100h32M24 54h32M24 72h32"/>
+      <path class="l" d="M36 18h8"/></g></symbol>
+    <symbol id="p-pet" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M35 4h10v10l-1 4c8 4 12 8 12 18v72a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V36c0-10 4-14 12-18l-1-4z"/>
+      <path class="l" d="M24 56h32M24 90h32M35 9h10"/></g></symbol>
+    <symbol id="p-brique" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M22 24h36v86H22zM22 24l8-14h20l8 14"/><path class="l" d="M30 10v14M50 10v14M22 60h36M22 88h36"/></g></symbol>
+    <symbol id="p-sachet" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M18 10h44v12H18zM20 22l-2 90h44l-2-90"/><path class="l" d="M18 16h44"/><ellipse class="l" cx="40" cy="66" rx="13" ry="16"/></g></symbol>
+    <symbol id="p-boite" viewBox="0 0 80 120"><g class="sp">
+      <path class="f" d="M16 52h48v56H16zM12 40h56v12H12z"/><path class="l" d="M28 72h24M28 84h16"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="entete">
+  <div class="conteneur">
+    <div class="entete__ligne">
+      <a class="logo" href="/" aria-label="V.i.p Night Service, accueil">
+        <span class="logo__vip">V.i.p</span><span class="logo__service">Night Service</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#catalogue">La carte</a>
+        <a href="#zones">Zones</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <div class="entete__actions">
+        <span class="statut" data-statut aria-live="polite"></span>
+        <a class="entete__aide" href="/faq.html">Aide</a>
+        <a class="bouton-icone" href="tel:+33600000000" aria-label="Appeler le 06 00 00 00 00">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        </a>
+        </div>
+    </div>
+  </div>
+  <i class="entete__progres" aria-hidden="true"></i>
+  <i class="entete__moto" aria-hidden="true"><svg viewBox="-14 -12 28 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="5" r="3.4"/><circle cx="9" cy="5" r="3.4"/><path d="M-8 5l4-8h5l3 8M-1-3l-4-4M1-3h6M5 1l4 4"/></svg></i>
+</header>
+
+<main id="contenu">
+  <section class="hero" data-heure="0" data-etape="0" data-lumiere="1"aria-labelledby="titre-hero">
+    <div class="conteneur">
+      <div class="hero__grille">
+        <div>
+          <h1 id="titre-hero"><span class="ligne"><span class="ligne__in">La nuit,</span></span><span class="ligne"><span class="ligne__in"><em class="brille" data-t="livrée">livrée</em></span></span><span class="ligne"><span class="ligne__in">chez vous.</span></span></h1>
+          <p class="hero__promesse entree" style="--d:.75s">Livré en <em>moins de 30 minutes</em>, de 18 h à 6 h.</p>
+          <p class="hero__texte entree" style="--d:.9s">Alcools, softs et snacks à Fréjus, Saint-Raphaël et alentours, sept nuits sur sept. Discret, fiable, sans interruption.</p>
+          <div class="hero__actions entree" style="--d:1.05s">
+            <a class="btn btn--large aimant" id="cta-commander" href="#catalogue">Commander</a>
+            <a class="btn btn--large btn--fantome aimant" href="tel:+33600000000">Appeler le 06 00 00 00 00</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 400 420" fill="none">
+            <defs>
+              <radialGradient id="lune" cx="50%" cy="46%" r="50%">
+                <stop offset="0" stop-color="#d9b36c" stop-opacity=".28"/><stop offset=".7" stop-color="#d9b36c" stop-opacity=".06"/><stop offset="1" stop-color="#d9b36c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="205" r="190" fill="url(#lune)"/>
+            <g class="hero__anneaux" stroke="#d9b36c" stroke-width=".8">
+              <circle cx="200" cy="205" r="170" stroke-opacity=".35" stroke-dasharray="2 7"/>
+              <circle cx="200" cy="205" r="135" stroke-opacity=".25"/>
+              <circle cx="200" cy="205" r="100" stroke-opacity=".18" stroke-dasharray="1 5"/>
+              <circle class="hero__satellite" cx="200" cy="35" r="3.2" fill="#f1d391" stroke="none"/>
+            </g>
+            <g class="hero__orbite" stroke="#d9b36c" stroke-width=".8">
+              <circle cx="200" cy="205" r="150" stroke-opacity=".16"/>
+              <circle cx="350" cy="205" r="2.6" fill="#d9b36c" stroke="none"/>
+            </g>
+            <path d="M30 330h340" stroke="#d9b36c" stroke-opacity=".5" stroke-width=".8"/>
+            <path d="M70 346h260M120 362h160" stroke="#d9b36c" stroke-opacity=".2" stroke-width=".8"/>
+          </svg>
+          <div class="hero__bulles">
+            <i style="--l:18%;--t:7s;--w:.5rem;--r:.2s"></i><i style="--l:27%;--t:9s;--w:.3rem;--r:2.4s"></i><i style="--l:35%;--t:6.5s;--w:.6rem;--r:4.1s"></i>
+            <i style="--l:44%;--t:8s;--w:.35rem;--r:1.1s"></i><i style="--l:52%;--t:10s;--w:.45rem;--r:5.3s"></i><i style="--l:60%;--t:7.5s;--w:.3rem;--r:3.2s"></i>
+            <i style="--l:68%;--t:9.5s;--w:.55rem;--r:.9s"></i><i style="--l:76%;--t:6.8s;--w:.35rem;--r:4.6s"></i><i style="--l:23%;--t:11s;--w:.4rem;--r:6.2s"></i>
+            <i style="--l:57%;--t:8.6s;--w:.5rem;--r:7.1s"></i><i style="--l:81%;--t:10.4s;--w:.3rem;--r:2s"></i><i style="--l:40%;--t:7.2s;--w:.3rem;--r:8.3s"></i>
+          </div>
+          <div class="hero__etincelles">
+            <i style="--x:8%;--y:14%;--d:0s"></i><i style="--x:90%;--y:26%;--d:1.3s"></i><i style="--x:80%;--y:74%;--d:2.1s"></i><i style="--x:12%;--y:70%;--d:.7s"></i><i style="--x:50%;--y:4%;--d:2.8s"></i>
+          </div>
+          <div class="hero__cadre" data-parallaxe>
+            <div class="hero__bouteille hero__bouteille--b" style="--x:-8.5%;--y:22%;--l:65%;--d:.5s"><img src="/assets/produits/jack-daniel-s-70-cl.webp" alt="" width="480" height="480"></div>
+            <div class="hero__bouteille hero__bouteille--c" style="--x:43.5%;--y:20.5%;--l:65%;--d:.62s"><img src="/assets/produits/grey-goose-70-cl.webp" alt="" width="480" height="480"></div>
+            <div class="hero__bouteille" style="--x:16%;--y:-2.4%;--l:80%;--d:.38s"><img src="/assets/produits/dom-perignon-70-cl.webp" alt="" width="480" height="480" fetchpriority="high"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="defile" aria-hidden="true">
+    <div class="defile__piste">
+      <ul>
+        <li>Dom Pérignon</li><li>Grey Goose</li><li>Jack Daniel's</li><li>Veuve Clicquot</li><li>Red Bull</li><li>Hendrick's</li><li>Heineken</li><li>Ruinart</li><li>Absolut</li><li>Captain Morgan</li><li>Bombay Sapphire</li><li>Jägermeister</li>
+      </ul>
+      <ul>
+        <li>Dom Pérignon</li><li>Grey Goose</li><li>Jack Daniel's</li><li>Veuve Clicquot</li><li>Red Bull</li><li>Hendrick's</li><li>Heineken</li><li>Ruinart</li><li>Absolut</li><li>Captain Morgan</li><li>Bombay Sapphire</li><li>Jägermeister</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="catalogue" data-heure=".14" data-etape=".85" data-lumiere=".35" aria-labelledby="titre-catalogue">
+    <div class="conteneur">
+      <div class="catalogue__tete reveal">
+        <div>
+          <h2 class="titre-section" id="titre-catalogue">Ce soir, <em>on vous sert quoi&nbsp;?</em></h2>
+        </div>
+        <p class="catalogue__note" id="note-catalogue">Consultez la carte et choisissez votre commune. La commande se passe par téléphone.</p>
+      </div>
+      <nav class="raccourcis" aria-label="Aller directement à un rayon">
+        <button type="button" class="raccourci" data-raccourci="packs"><span class="raccourci__photo"><img src="/assets/produits/pack-grey-goose-red-bull.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Packs</span></button>
+        <button type="button" class="raccourci" data-raccourci="alcools:champagnes"><span class="raccourci__photo"><img src="/assets/produits/dom-perignon-70-cl.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Champagnes</span></button>
+        <button type="button" class="raccourci" data-raccourci="alcools:vodkas"><span class="raccourci__photo"><img src="/assets/produits/grey-goose-70-cl.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Vodkas</span></button>
+        <button type="button" class="raccourci" data-raccourci="alcools:whiskys"><span class="raccourci__photo"><img src="/assets/produits/jack-daniel-s-70-cl.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Whiskys</span></button>
+        <button type="button" class="raccourci" data-raccourci="alcools:bieres"><span class="raccourci__photo"><img src="/assets/produits/heineken-pack-6-25-cl.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Bières</span></button>
+        <button type="button" class="raccourci" data-raccourci="softs"><span class="raccourci__photo"><img src="/assets/produits/red-bull-energy-drink-25-cl.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Softs</span></button>
+        <button type="button" class="raccourci" data-raccourci="extras"><span class="raccourci__photo"><img src="/assets/produits/lay-s-nature-chips-140-g.webp" alt="" width="480" height="480" loading="lazy"></span><span class="raccourci__nom">Snacks</span></button>
+      </nav>
+      <button class="refaire" id="refaire" type="button" hidden></button>
+      <div class="outils-carte reveal">
+        <div class="livraison-puce" id="livraison-puce">
+          <label for="ville-catalogue">Livré à</label>
+          <select id="ville-catalogue"><option value="">Choisir votre commune</option></select>
+          <p id="ville-info" aria-live="polite"></p>
+        </div>
+        <div class="recherche">
+          <label class="visuel-cache" for="recherche">Chercher une bouteille</label>
+          <input id="recherche" type="search" placeholder="Chercher une bouteille, une marque" autocomplete="off" enterkeyhint="search">
+        </div>
+      </div>
+      <div class="barre-filtres"><div id="catalogue-filtres"></div></div>
+      <div id="catalogue-racine" aria-live="polite"><p class="vide">Chargement de la carte…</p></div>
+    </div>
+  </section>
+
+  <section class="escale" data-heure=".2" data-etape="1" data-lumiere="1" aria-labelledby="escale-aygulf">
+    <div class="escale__plaque"><h2 id="escale-aygulf">Saint-Aygulf</h2><p>La plage de la Galiote et ses pins</p></div>
+  </section>
+
+  <section class="section promesses" data-heure=".28" data-etape="1.45" data-lumiere=".75" aria-labelledby="titre-promesses">
+    <div class="conteneur">
+      <h2 class="titre-section reveal" id="titre-promesses">Rapide, discret, <em>complet</em>.</h2>
+      <div class="promesses__liste">
+        <article class="promesse reveal" style="--i:0">
+          <svg class="promesse__icone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle class="trace" cx="32" cy="36" r="22" pathLength="1"/><path class="trace" d="M27 8h10M32 8v6" pathLength="1"/>
+            <path class="trace" d="M32 36V22" pathLength="1"/><path class="aiguille" d="M32 36l11 7"/><circle cx="32" cy="36" r="2" fill="currentColor"/>
+          </svg>
+          <h3>En moins de 30 minutes</h3>
+          <p>Votre commande part dès qu'elle est validée, de 18 h à 6 h, sept nuits sur sept.</p>
+        </article>
+        <article class="promesse reveal" style="--i:1">
+          <svg class="promesse__icone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="trace" d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z" pathLength="1"/>
+            <path class="trace" d="M23 32l7 7 12-14" pathLength="1"/>
+          </svg>
+          <h3>Sobre et responsable</h3>
+          <p>Un service discret, réservé aux majeurs. Une pièce d'identité peut vous être demandée à la livraison.</p>
+        </article>
+        <article class="promesse reveal" style="--i:2">
+          <svg class="promesse__icone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="trace" d="M27 6h10v10c0 4 8 8 8 20v20a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V36c0-12 8-16 8-20z" pathLength="1"/>
+            <path class="trace" d="M19 38h26M19 52h26" pathLength="1"/><circle class="bulle" cx="32" cy="45" r="2.5"/>
+          </svg>
+          <h3>Plus de 120 références</h3>
+          <p>Champagnes, vodkas, whiskys, softs, snacks et packs prêts à commander.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="escale" data-heure=".36" data-etape="2" data-lumiere="1" aria-labelledby="escale-frejus">
+    <div class="escale__plaque"><h2 id="escale-frejus">Fréjus-Plage</h2><p>La longue plage, le boulevard et Port-Fréjus</p></div>
+  </section>
+
+  <section class="section nuit" id="nuit" data-heure=".45" data-etape="2.55" data-lumiere=".9" aria-labelledby="titre-nuit">
+    <div class="conteneur nuit__grille">
+      <div class="reveal">
+        <h2 class="titre-section" id="titre-nuit">La nuit nous <em>appartient</em>.</h2>
+        <p class="nuit__etat" id="nuit-etat" aria-live="polite">Ouvert de 18 h à 6 h, sept nuits sur sept.</p>
+        <p class="nuit__reste" id="nuit-reste"></p>
+        <a class="btn btn--large aimant" href="#catalogue">Voir la carte</a>
+      </div>
+      <figure class="cadran reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 250" fill="none">
+          <defs>
+            <radialGradient id="cadran-halo" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#d9b36c" stop-opacity=".18"/><stop offset="1" stop-color="#d9b36c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cadran-arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b36c" stop-opacity=".5"/><stop offset=".5" stop-color="#f1d391"/><stop offset="1" stop-color="#d9b36c" stop-opacity=".5"/></linearGradient>
+          </defs>
+          <path d="M20 220a180 180 0 0 1 360 0z" fill="url(#cadran-halo)"/>
+          <path class="cadran__rail" d="M40 220a160 160 0 0 1 320 0" stroke="#d9b36c" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 6"/>
+          <path class="cadran__arc" d="M40 220a160 160 0 0 1 320 0" stroke="url(#cadran-arc)" stroke-width="2.2" stroke-linecap="round" pathLength="1"/>
+          <g class="cadran__graduations" stroke="#d9b36c" stroke-opacity=".5" stroke-width="1"></g>
+          <g class="cadran__heures" fill="#b7b1a3" font-family="Hanken Grotesk, sans-serif" font-size="12" text-anchor="middle"></g>
+          <path d="M20 220h360" stroke="#d9b36c" stroke-opacity=".35"/>
+          <g class="cadran__etoiles" fill="#f1d391">
+            <circle cx="120" cy="120" r="1.4"/><circle cx="170" cy="80" r="1"/><circle cx="240" cy="96" r="1.6"/><circle cx="290" cy="140" r="1"/><circle cx="205" cy="150" r="1.2"/><circle cx="90" cy="170" r="1"/><circle cx="318" cy="180" r="1.3"/>
+          </g>
+          <g class="cadran__lune" id="cadran-lune">
+            <circle r="16" fill="#d9b36c" fill-opacity=".18"/><circle r="9" fill="#f1d391"/><circle cx="3.5" cy="-2" r="8" fill="#0d0d12"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="escale" data-heure=".52" data-etape="3" data-lumiere="1" aria-labelledby="escale-raphael">
+    <div class="escale__plaque"><h2 id="escale-raphael">Saint-Raphaël</h2><p>La grande roue, la basilique et le Vieux-Port</p></div>
+  </section>
+
+  <section class="section zones" id="zones" data-heure=".66" data-etape="3.6" data-lumiere=".85" aria-labelledby="titre-zones">
+    <div class="conteneur zones__grille">
+      <div class="reveal">
+        <h2 class="titre-section" id="titre-zones">Livrés de Fréjus à <em>l'Estérel</em>.</h2>
+        <p class="zones__note">Pour Sainte-Maxime, Le Muy, Trans-en-Provence et Draguignan, la livraison dépend des livreurs disponibles : nous vous rappelons pour confirmer.</p>
+      </div>
+      <ul class="liste-zones reveal" id="liste-zones">
+        <li><button class="zone" type="button" data-ville="Fréjus" aria-pressed="false"><span>Fréjus</span></button></li><li><button class="zone" type="button" data-ville="Saint-Raphaël" aria-pressed="false"><span>Saint-Raphaël</span></button></li><li><button class="zone" type="button" data-ville="Puget-sur-Argens" aria-pressed="false"><span>Puget-sur-Argens</span></button></li><li><button class="zone" type="button" data-ville="Saint-Aygulf" aria-pressed="false"><span>Saint-Aygulf</span></button></li>
+        <li><button class="zone" type="button" data-ville="Roquebrune-sur-Argens" aria-pressed="false"><span>Roquebrune-sur-Argens</span></button></li><li><button class="zone" type="button" data-ville="Boulouris" aria-pressed="false"><span>Boulouris</span></button></li><li><button class="zone" type="button" data-ville="Agay" aria-pressed="false"><span>Agay</span></button></li>
+      </ul>
+      <figure class="trajet reveal" id="trajet">
+        <svg viewBox="0 0 960 220" fill="none" role="group" aria-label="Trajet du livreur : touchez une commune pour la choisir">
+          <g class="trajet__mer" stroke="#d9b36c" stroke-opacity=".16" stroke-width="1" aria-hidden="true">
+            <path d="M0 190c60-10 120 10 180 0s120 10 180 0 120 10 180 0 120 10 180 0 120 10 180 0"/>
+            <path d="M0 206c60-10 120 10 180 0s120 10 180 0 120 10 180 0 120 10 180 0 120 10 180 0"/>
+          </g>
+          <path class="trajet__route-fond" d="M60 140H900" stroke="#d9b36c" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="2 7"/>
+          <path class="trajet__route" d="M60 140H900" stroke="#d9b36c" stroke-width="2" pathLength="1" id="trajet-ligne"/>
+          <g class="trajet__arrets" id="trajet-arrets"></g>
+          <g class="trajet__moto" id="trajet-moto" aria-hidden="true">
+            <circle r="15" fill="#d9b36c" fill-opacity=".16"/>
+            <path d="M-9 4a3.2 3.2 0 1 0 .1 0M9 4a3.2 3.2 0 1 0 .1 0M-9 4h6l3-8h4l3 8M-1-4h-5" stroke="#f1d391" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <figcaption id="trajet-legende">Touchez votre commune : le livreur prend la route.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="escale" data-heure=".76" data-etape="4" data-lumiere="1" aria-labelledby="escale-boulouris">
+    <div class="escale__plaque"><h2 id="escale-boulouris">Boulouris</h2><p>Le port de Santa-Lucia, les pins et la roche rouge</p></div>
+  </section>
+
+  <section class="escale" data-heure=".86" data-etape="5" data-lumiere="1" aria-labelledby="escale-dramont">
+    <div class="escale__plaque"><h2 id="escale-dramont">Le Dramont</h2><p>L'île d'Or et sa tour, le cap et le sémaphore</p></div>
+  </section>
+
+  <section class="aube" data-heure="1" data-etape="6" data-lumiere="1" aria-labelledby="titre-aube">
+    <div class="conteneur">
+      <div class="aube__plaque reveal">
+        <h2 class="aube__titre" id="titre-aube"><em>Livré.</em> Bonne nuit.</h2>
+        <p>Chaque nuit de 18 h à 6 h, la route finit devant votre porte.</p>
+        <a class="btn btn--large aimant" href="#catalogue">Commander</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied" data-heure="1" data-etape="6" data-lumiere=".5">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div>
+        <h2>Commander</h2>
+        <p><a class="pied__tel" href="tel:+33600000000">06 00 00 00 00</a></p>
+        <p>De 18 h à 6 h, 7 j / 7.</p>
+        <p><a href="https://wa.me/33600000000">Écrire sur WhatsApp</a></p>
+      </div>
+      <div>
+        <h2>Le service</h2>
+        <ul>
+          <li><a href="/faq.html">Questions fréquentes</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="#zones">Zones de livraison</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="/legal.html#mentions">Mentions légales</a></li>
+          <li><a href="/legal.html#cgv">Conditions générales de vente</a></li>
+          <li><a href="/legal.html#confidentialite">Confidentialité et cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied__mentions">
+      <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération. La vente d'alcool est interdite aux mineurs.</p>
+      <p>V.i.p Night Service · 83600 Fréjus</p>
+    </div>
+  </div>
+</footer>
+
+<!-- vérification d'âge -->
+<dialog class="age" id="age" aria-labelledby="age-titre">
+  <a class="logo" href="/" tabindex="-1"><span class="logo__vip">V.i.p</span><span class="logo__service">Night Service</span></a>
+  <div data-age-question>
+    <h2 id="age-titre">Avez-vous <em>18 ans</em> ou plus&nbsp;?</h2>
+    <p>La vente d'alcool est interdite aux mineurs. Cette vérification est obligatoire pour accéder à la carte.</p>
+    <div class="age__actions">
+      <button class="btn btn--large" type="button" id="age-oui">Oui, j'ai 18 ans ou plus</button>
+      <button class="btn btn--large btn--fantome" type="button" id="age-non">Non, j'ai moins de 18 ans</button>
+    </div>
+  </div>
+  <div data-age-refus hidden>
+    <h2>Rendez-vous <em>plus tard</em>.</h2>
+    <p>Ce site est réservé aux personnes majeures. À bientôt, quand l'heure sera venue.</p>
+  </div>
+</dialog>
+
+<script type="module" src="/js/boutique.js?v=4"></script>
+</body>
+</html>
